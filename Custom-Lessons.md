@@ -1,59 +1,111 @@
-# Custom Lessons
+# Кастомные уроки
 
-## Lesson file format
+## Формат файла урока
 
-Lessons are plain `.txt` files. No special syntax - just the text you want to type.
+Уроки - это обычные текстовые `.txt` файлы в кодировке UTF-8. Никакого специального синтаксиса нет - просто текст который нужно набрать.
 
-```
+Пример урока на C:
+
+```c
 int main(void) {
     printf("hello, world\n");
     return 0;
 }
 ```
 
-Rules:
-- UTF-8 encoding
-- Any printable characters are allowed
-- Newlines are handled automatically (the cursor never stops on `\n`)
-- Tab characters work correctly
+Пример урока на Python:
 
-## Built-in lessons
+```python
+def greet(name):
+    return f"Hello, {name}!"
 
-### Latin (base typing)
-
-Located in `lessons/latin/`. 20 files with increasing difficulty:
-
-| File | Content |
-|------|---------|
-| `01_home_row.txt` | Home row keys only |
-| `02_top_row.txt` | Top row keys |
-| `03_bottom_row.txt` | Bottom row keys |
-| `04_numbers.txt` | Number row |
-| `05_symbols.txt` | Special symbols |
-| `06`-`10` | Mixed letters, common words, punctuation, brackets, operators |
-| `11`-`15` | Short phrases, code lines, identifiers, easy sentences |
-| `16`-`20` | Mixed sentences, code blocks, speed bursts, all keys, final test |
-
-### Programming Languages
-
-Located in `lessons/langs/`. Snippets organized by language:
-
-- `c/` - variables, pointers, structs, loops, functions
-- `python/` - basics, lists, functions, classes
-- `javascript/` - variables, functions, arrays, async
-- `bash/` - commands, loops, conditions
-- `go/` - basics, functions, goroutines
-
-## Adding your own lessons
-
-**Option 1 - drop a file into a lessons folder:**
-
-```bash
-cp my_snippet.txt lessons/c/06_my_snippet.txt
+print(greet("world"))
 ```
 
-The lesson selector scans the folder automatically - no config needed.
+### Правила
 
-**Option 2 - load any file at runtime:**
+- Любые печатаемые символы разрешены: буквы, цифры, спецсимволы
+- Переносы строк обрабатываются автоматически - курсор никогда не встаёт на `\n`
+- Символ табуляции работает корректно - нажми `Tab` в нужный момент
+- Пустые строки в файле допустимы
 
-Go to **Practice -> Load file** and enter the path to any file on your system. Works with source code, notes, anything.
+---
+
+## Встроенные уроки
+
+### Latin - базовая печать
+
+Находятся в `lessons/latin/`. 20 файлов с нарастающей сложностью:
+
+| Файл | Содержание |
+|------|-----------|
+| `01_home_row.txt` | Только домашний ряд: `asdfghjkl;` |
+| `02_top_row.txt` | Верхний ряд: `qwertyuiop` |
+| `03_bottom_row.txt` | Нижний ряд: `zxcvbnm,./` |
+| `04_numbers.txt` | Числа: `1234567890` |
+| `05_symbols.txt` | Спецсимволы: `!@#$%^&*()-_=+` |
+| `06_mixed_letters.txt` | Смешанные буквы всех рядов |
+| `07_words_common.txt` | Короткие частые слова |
+| `08_words_programming.txt` | Слова из мира программирования |
+| `09_punctuation.txt` | Знаки препинания |
+| `10_brackets.txt` | Скобки: `()`, `[]`, `{}`, `<>` |
+| `11_operators.txt` | Операторы: `->`, `=>`, `::`, `&&`, `\|\|` |
+| `12_short_phrases.txt` | Короткие фразы |
+| `13_code_lines.txt` | Строки кода |
+| `14_identifiers.txt` | Идентификаторы и имена переменных |
+| `15_sentences_easy.txt` | Простые предложения |
+| `16_sentences_mixed.txt` | Смешанные предложения |
+| `17_code_blocks.txt` | Блоки кода |
+| `18_speed_burst.txt` | Короткие быстрые серии |
+| `19_all_keys.txt` | Все клавиши вместе |
+| `20_final.txt` | Финальный тест |
+
+### Programming Languages - сниппеты кода
+
+Находятся в `lessons/langs/`:
+
+| Папка | Файлы |
+|-------|-------|
+| `c/` | переменные, указатели, структуры, циклы, функции |
+| `python/` | основы, списки, функции, классы |
+| `javascript/` | переменные, функции, массивы, async/await |
+| `bash/` | команды, циклы, условия |
+| `go/` | основы, функции, горутины |
+
+---
+
+## Добавить свой урок в папку
+
+Просто скопируй `.txt` файл в нужную папку. Парсер уроков сканирует папку автоматически при входе в меню выбора - никакой конфигурации не нужно.
+
+```bash
+# Добавить урок по C
+cp my_code_snippet.txt lessons/c/06_my_snippet.txt
+
+# Добавить свой текстовый урок
+cp poem.txt lessons/latin/21_poem.txt
+```
+
+Файлы читаются в алфавитном порядке, поэтому нумеруй их если важен порядок.
+
+---
+
+## Загрузить любой файл через Practice
+
+Если не хочешь копировать файл в папку уроков - загрузи его напрямую через меню **Practice -> Load file**.
+
+Введи полный путь до файла:
+
+```
+/home/user/projects/server.c
+/etc/ssh/sshd_config
+~/Documents/notes.txt
+```
+
+typecode проверяет:
+- Файл существует и доступен для чтения
+- Файл не пустой
+- Если больше 50 КБ - предупреждение, запрашивает подтверждение
+- Если больше 500 строк - предлагает загрузить только первые 500
+
+Это удобно чтобы набирать исходники своего текущего проекта.

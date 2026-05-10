@@ -1,39 +1,87 @@
-# Usage
+# Использование
 
-## Main menu
+## Главное меню
 
-Navigate with arrow keys or number keys `1`-`6`. Press `Enter` to confirm.
+![Главное меню](https://raw.githubusercontent.com/ginluv21/typecode/main/assets/preview.png)
 
-| Option | Description |
-|--------|-------------|
-| Lessons | 20 progressive typing lessons |
-| Programming Languages | Code snippets: C, Python, JavaScript, Bash, Go |
-| Practice | Load any file from disk and type it |
-| Statistics | Session history and best WPM (v1.0) |
-| Settings | Configuration (v1.0) |
-| Quit | Exit typecode |
+После запуска открывается главное меню. Навигация - стрелками вверх/вниз или цифрами `1`-`6`. Выбор - `Enter`.
 
-## Typing session
+| Пункт | Описание |
+|-------|----------|
+| **Lessons** | 20 уроков латиницей с нарастающей сложностью |
+| **Programming Languages** | Сниппеты кода на популярных языках |
+| **Practice** | Загрузить любой файл и набирать его |
+| **Statistics** | История сессий и лучший WPM *(в разработке)* |
+| **Settings** | Настройки *(в разработке)* |
+| **Quit** | Выйти из программы |
 
-- **Green** - correct characters
-- **Red** - mistakes
-- **Yellow** - current cursor position
+---
 
-Live metrics are shown at the bottom: WPM, accuracy, error count, elapsed time.
+## Сессия печати
 
-## Keyboard shortcuts
+![Сессия печати](https://raw.githubusercontent.com/ginluv21/typecode/main/assets/Typing%20session.png)
 
-| Key | Action |
-|-----|--------|
-| `Arrow keys` | Navigate menu |
-| `1`-`6` | Direct menu selection |
-| `Enter` | Confirm |
-| `Backspace` | Fix last character |
-| `Tab` | Insert tab character |
-| `Esc` | Exit current session early |
-| `R` | Retry the lesson |
-| `Q` | Return to main menu |
+Текст урока отображается на экране. Начинай печатать - никакого стартового сигнала нет, таймер запускается с первого символа.
 
-## Practice - load file
+### Цвета
 
-In the Practice menu choose **Load file**, enter the full path to any text file on your system. typecode will validate the file and start a session. Files over 500 lines are automatically truncated to the first 500.
+| Цвет | Значение |
+|------|----------|
+| Белый | Текст, который ещё не набран |
+| Зелёный | Правильно введённые символы |
+| Красный | Ошибка - символ не совпадает |
+| Жёлтый | Текущая позиция курсора |
+
+### Метрики внизу экрана
+
+- **WPM** (Words Per Minute) - скорость набора в словах в минуту. Обновляется в реальном времени
+- **Accuracy** - точность в процентах. Считается как доля правильных нажатий от всех нажатий
+- **Errors** - суммарное количество ошибок за сессию
+- **Time** - прошедшее время
+
+### Клавиши во время сессии
+
+| Клавиша | Действие |
+|---------|----------|
+| `Backspace` | Исправить последний символ |
+| `Tab` | Ввести символ табуляции |
+| `Esc` | Досрочно завершить сессию и перейти к результатам |
+
+---
+
+## Экран результатов
+
+![Экран результатов](https://raw.githubusercontent.com/ginluv21/typecode/main/assets/Results%20screen.png)
+
+После завершения урока (или по `Esc`) открывается экран результатов. Показывает итоговые WPM, точность и количество ошибок за сессию.
+
+| Клавиша | Действие |
+|---------|----------|
+| `R` | Повторить урок заново |
+| `Esc` / `Q` | Вернуться в главное меню |
+
+---
+
+## Режим Lessons
+
+Уроки латиницей - от простого к сложному. Начинай с `01_home_row` (домашний ряд - `asdfghjkl;`) и постепенно двигайся вперёд. Подробнее о структуре уроков - [[Custom-Lessons]].
+
+---
+
+## Режим Programming Languages
+
+Сниппеты реального кода на пяти языках: C, Python, JavaScript, Bash, Go. Идеально для тех, кто хочет развить мышечную память на специфические конструкции языка - фигурные скобки, стрелки, двоеточия, отступы.
+
+---
+
+## Режим Practice - загрузка файла
+
+Выбери **Practice -> Load file**, введи полный путь до любого файла на диске:
+
+```
+/home/user/projects/main.c
+/etc/nginx/nginx.conf
+~/notes.txt
+```
+
+typecode проверит что файл существует и доступен для чтения. Если файл больше 50 КБ или 500 строк - спросит подтверждение и предложит загрузить только первую часть.

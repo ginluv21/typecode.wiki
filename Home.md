@@ -1,25 +1,26 @@
 # typecode
 
-> Terminal typing trainer for programmers. Built in pure C with ncurses.
+> Тренажёр слепой печати для программистов прямо в терминале. Написан на чистом C с использованием ncurses.
 
-![typecode preview](https://raw.githubusercontent.com/ginluv21/typecode/main/assets/preview.png)
+![Главное меню typecode](https://raw.githubusercontent.com/ginluv21/typecode/main/assets/preview.png)
 
-typecode is a TUI typing trainer designed for programmers. Unlike generic typing tools, it trains you on real code - syntax, patterns, and constructs from the languages you actually use.
+typecode - это TUI-тренажёр, созданный специально для программистов. В отличие от обычных тренажёров вроде typeracer или monkeytype, typecode обучает набору настоящего кода: синтаксиса, операторов, скобок, отступов - тех символов, которые ты печатаешь каждый день.
 
-It feels like a real Linux utility. Think `btop`, `lazygit`, `htop` - but for typing speed.
-
----
-
-## Pages
-
-- [[Installation]] - how to build and run
-- [[Usage]] - navigation, modes, keyboard shortcuts
-- [[Custom-Lessons]] - lesson file format, adding your own content
-- [[Roadmap]] - what's done and what's coming
+Ощущается как настоящая Linux-утилита, а не игрушка. Представь `btop`, `lazygit`, `htop` - но для прокачки скорости набора.
 
 ---
 
-## Quick start
+## Что умеет typecode
+
+- **20 уроков** с нарастающей сложностью - от домашнего ряда до полноценных блоков кода
+- **Режим Programming Languages** - печатай реальные сниппеты на C, Python, JavaScript, Bash, Go
+- **Practice** - загрузи любой файл с диска и набирай его
+- **Метрики в реальном времени** - WPM, точность, количество ошибок
+- **Мгновенная обратная связь** - зелёный/красный/жёлтый курсор прямо во время набора
+
+---
+
+## Быстрый старт
 
 ```bash
 git clone https://github.com/ginluv21/typecode.git
@@ -28,4 +29,13 @@ make
 ./typecode
 ```
 
-**Requires:** GCC, libncurses (`sudo apt install libncurses-dev`)
+Требования: GCC и libncurses. Подробнее - [[Installation]].
+
+---
+
+## Навигация по wiki
+
+- [[Installation]] - как установить зависимости и собрать проект
+- [[Usage]] - как пользоваться: меню, режимы, горячие клавиши
+- [[Custom-Lessons]] - формат уроков, как добавить свои
+- [[Roadmap]] - что уже реализовано и что планируется
