@@ -1,5 +1,9 @@
 # typecode
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ginluv21/typecode/main/assets/Logo.png" alt="typecode logo" />
+</p>
+
 > Тренажёр слепой печати для программистов прямо в терминале. Написан на чистом C с использованием ncurses.
 
 ![Главное меню typecode](https://raw.githubusercontent.com/ginluv21/typecode/main/assets/screen_main_menu.png)
